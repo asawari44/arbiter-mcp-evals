@@ -11,6 +11,15 @@ Lightweight framework for generating, running, and reviewing MCP evals.
 [![License](https://img.shields.io/github/license/zazencodes/arbiter-mcp-evals.svg)](LICENSE)
 [![CI](https://github.com/zazencodes/arbiter-mcp-evals/actions/workflows/publish.yml/badge.svg?branch=main)](https://github.com/zazencodes/arbiter-mcp-evals/actions/workflows/publish.yml)
 
+## Video demo: https://youtu.be/yVbVJ8SeQpU?t=23
+
+<a href="https://youtu.be/yVbVJ8SeQpU?t=23" target="_blank">
+  <img
+    alt="Watch the demo video on YouTube"
+    src="https://img.shields.io/badge/▶%20Watch%20the%20Demo-YouTube-red?logo=youtube&style=for-the-badge"
+  />
+</a>
+
 ## What are MCP evals?
 
 MCP evals are lightweight, reproducible tests that measure how well LLMs use MCP servers/tools.
@@ -34,7 +43,7 @@ Arbiter is a lightweight framework for running eval suites on your MCP servers a
 1. Define your evals in a JSON config file `my_evals.json` (see [config](#configuration) section)
 2. Run the CLI `arbiter execute my_evals.json`
 
-## Quickstart Demo
+## Quickstart
 
 ### Run the example evals
 
