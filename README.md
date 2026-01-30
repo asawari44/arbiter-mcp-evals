@@ -379,7 +379,7 @@ uv run pytest
 # Run linting and formatting
 uv run ruff format
 uv run ruff check --fix
-uv run isort --profile black .
+uv run isort .
 
 # Type checking
 uv run mypy arbiter/
