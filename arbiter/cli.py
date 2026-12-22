@@ -6,6 +6,7 @@ from pathlib import Path
 from .commands import (
     council_command,
     create_example_command,
+    diff_command,
     forge_command,
     run_command as _run_command,
 )
@@ -121,6 +122,22 @@ def main() -> None:
         default=8000,
         help="Port to bind",
     )
+    diff_parser = subparsers.add_parser(
+        "diff",
+        help="Compare case pass rates between two evaluation results files",
+        description=(
+            "Show regressions, improvements, and added or removed cases between saved runs. "
+            "Cases are matched by model, query text, and whether tool use is expected."
+        ),
+        formatter_class=HelpFormatter,
+    )
+    diff_parser.add_argument("old_file", type=Path, help="Baseline eval results JSON file")
+    diff_parser.add_argument("new_file", type=Path, help="New eval results JSON file")
+    diff_parser.add_argument(
+        "--fail-on-regression",
+        action="store_true",
+        help="Exit with status 1 if any matched case has a lower pass rate",
+    )
     forge_parser.add_argument(
         "--forge-model",
         dest="forge_model",
@@ -178,6 +195,8 @@ def main() -> None:
         )
     elif args.command == "council":
         council_command(results_file=args.results_file, host=args.host, port=args.port)
+    elif args.command == "diff":
+        diff_command(args.old_file, args.new_file, fail_on_regression=args.fail_on_regression)
     else:
         parser.print_help()
 

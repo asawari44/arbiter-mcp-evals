@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- `arbiter diff OLD NEW` to compare repeated case pass rates between saved runs, including abstention failures, model-call errors, and added or removed coverage.
+- `arbiter diff --fail-on-regression` for a nonzero exit status when a matched case regresses.
+
 ## [0.1.0] - 2025-09-21
 
 ### Added
