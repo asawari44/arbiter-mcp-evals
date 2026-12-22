@@ -71,6 +71,12 @@ def main() -> None:
         action="store_true",
         help="Show detailed results including prompts and model responses",
     )
+    run_parser.add_argument(
+        "--yes",
+        "-y",
+        action="store_true",
+        help="Skip the execution confirmation prompt",
+    )
 
     # Genesis command
     _example_parser = subparsers.add_parser(
@@ -180,7 +186,7 @@ def main() -> None:
         _run_command(
             args.config_file,
             verbose=args.verbose,
-            yes=getattr(args, "yes", False),
+            yes=args.yes,
             evaluator_class=MCPEvaluator,
         )
     elif args.command == "genesis":
